@@ -4,6 +4,17 @@ this is an edutainment game in the style of ones from the early 80s designed to 
 
 note: no AI was used to code this game! it was all written in C and then compiled with cc65 and applecommader.
 
+## Start here: bootable disk
+
+Use **`typer-felix-bootable.po`**, not the earlier data-only disk.
+Insert it in **drive 1**, then choose your emulator's **cold boot / power cycle**
+command. Felix starts automatically after ProDOS loads. No second disk,
+BASIC prompt, or typing of startup commands is needed.
+
+Use an Apple IIe configuration at normal 1 MHz speed. Gazette mode needs
+an 80-column card. If you are at the `*` monitor prompt from the old disk,
+replace the disk and **cold boot**, rather than just pressing Return.
+
 ## What is included
 
 - **Home Row Fish Market:** twelve drifting, letter-labelled fish; practice
@@ -46,7 +57,7 @@ Install cc65, GNU Make and Node.js (Node is only needed for disk packaging).
 The required commands are:
 
 ```sh
-cd ~/typer-felix
+cd native/typer-felix
 make
 make disk
 make check
@@ -184,5 +195,3 @@ in this environment.
 This release does not implement double hi-res, disk-persistent profiles,
 custom text entry, or a music tracker. The speaker sounds are intentionally
 short so typing remains responsive.
-
-## game is also available on itch.io for free at this [link](https://doctor-retro-g.itch.io/typing-with-typer-felix)
