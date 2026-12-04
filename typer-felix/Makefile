@@ -1,7 +1,7 @@
 CL65 ?= cl65
 CC65_HOME ?= $(shell dirname $$(dirname $$(readlink -f $$(command -v $(CL65)))))/share/cc65
 BUILD := build
-SOURCES := src/main.c src/video.c src/hardware.c src/lessons.c src/timing.s
+SOURCES := src/main.c src/video.c src/hardware.c src/lessons.c src/protect.c src/timing.s
 
 .PHONY: all clean disk check
 all: $(BUILD)/FELIX
@@ -11,7 +11,7 @@ $(BUILD):
 
 # The stock HGR layout reserves $2000-$3FFF and puts C code at $4000.
 # apple2 (6502), not apple2enh (65C02), supports unenhanced IIe machines.
-$(BUILD)/FELIX: $(SOURCES) src/hardware.h src/video.h src/lessons.h | $(BUILD)
+$(BUILD)/FELIX: $(SOURCES) src/hardware.h src/video.h src/lessons.h src/protect.h | $(BUILD)
 	$(CL65) -t apple2 -C apple2-hgr.cfg -Oirs -I src \
 		-m $(BUILD)/felix.map -Ln $(BUILD)/felix.lbl -o $@ $(SOURCES)
 	rm -f src/*.o

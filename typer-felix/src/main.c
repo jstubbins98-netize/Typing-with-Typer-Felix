@@ -4,6 +4,7 @@
 #include "hardware.h"
 #include "video.h"
 #include "lessons.h"
+#include "protect.h"
 
 static Stats stats;
 static char line[81];
@@ -325,6 +326,7 @@ int main(void)
 {
     unsigned char k;
     video_init();
+    copy_protection(&seed);
     menu();
     for (;;) {
         wait_frame(); ++seed;

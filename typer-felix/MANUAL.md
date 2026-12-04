@@ -39,7 +39,8 @@
 15. Appendix B: How Speed and Accuracy Are Measured
 16. Appendix C: Technical Notes for the Apple IIe Owner
 17. Appendix D: Making a Real 5.25-Inch Floppy From the Disk Image
-18. Limited Warranty and Customer Notes
+18. Appendix E: The Apprentice's Code Ledger
+19. Limited Warranty and Customer Notes
 
 ---
 
@@ -106,9 +107,12 @@ Your diskette is a thin magnetic disk in a protective cover. Treat it gently:
   it in a hot car or a sunny window.
 - Never remove the diskette while the drive's **IN USE** light is on.
 
-**Make a backup copy.** The diskette is not copy-protected. We encourage
-you to make a backup with your Apple's disk-copying utility and to store
-the original in a safe place.
+**Make a backup copy.** The diskette itself can be copied with your
+Apple's disk-copying utility. We encourage you to make a backup and store
+the original in a safe place. Instead of protecting the diskette, *Typer
+Felix* asks for a code from **this manual** each time it starts (see
+Section 4). Keep this manual with your diskette — without it, the program
+cannot be used.
 
 ---
 
@@ -120,7 +124,10 @@ the original in a safe place.
    Close the drive door.
 3. Turn on your monitor, then your Apple IIe.
 4. The drive will whir and the IN USE light will glow. In a few seconds
-   the title message appears, followed by the **Village Menu**.
+   the title screen appears: *"Felix only hires apprentices who own the
+   official manual."* Have this manual ready and press **RETURN**.
+5. Felix asks for a code from the **Apprentice's Code Ledger**. Enter it as
+   described below. When the code is correct, the **Village Menu** appears.
 
 **If your Apple is already on**, you may restart it instead: hold down the
 **CONTROL** and **OPEN-APPLE** keys and press **RESET**. Release all three
@@ -129,6 +136,37 @@ keys. This is called a "cold start."
 > **Note:** Do not simply press RETURN if you see a `*` or `]` prompt.
 > That means the computer did not start from this diskette. See
 > *Troubleshooting* in Section 13.
+
+### The Apprentice's Code Check
+
+Each time the program starts, Felix makes sure you are a genuine
+apprentice. He picks one of the five codes in the ledger at random and
+shows its **code number**:
+
+```
+   APPRENTICE'S CODE LEDGER CHECK
+
+ Felix needs CODE NUMBER 3.
+ Type its six digits.
+
+         CODE: ------
+```
+
+1. Turn to **Appendix E: The Apprentice's Code Ledger** at the back of this
+   manual.
+2. Find the code number shown on the screen (**1** to **5**).
+3. Type the six digits listed next to it. Use **DELETE** or the
+   **LEFT ARROW** key to erase a mistake.
+4. Press **RETURN**.
+
+If the code is wrong, the *Village Gazette* rushes out a special edition
+about a suspected **software pirate**. Felix does not hire pirates!
+
+- **First wrong code:** press **RETURN**. Felix gives you one more chance
+  and asks for a *different* code number.
+- **Second wrong code:** after the news report, press **RETURN**. Felix
+  closes the shop and the program ends. To try again, restart the computer
+  with the diskette in drive 1.
 
 **Before you play, release CAPS LOCK** (the key should stand up) for
 Lesson Three. Lessons One and Two accept either capital or small letters.
@@ -452,6 +490,13 @@ diskette is in **drive 1**, then perform a cold start: hold
 **CONTROL** + **OPEN-APPLE** and press **RESET**, or turn the computer off
 and on again. Do not just press RETURN.
 
+**The Village Gazette says I am a software pirate!**
+The code you typed did not match the code number Felix asked for. Press RETURN and
+look up the *new* code number Felix shows in Appendix E. After a second
+wrong code the program ends; restart the computer with CONTROL + OPEN-APPLE +
+RESET to try again. If your manual is lost or damaged,
+see *Customer Notes* at the end of this manual.
+
 **The drive whirs but nothing happens, or the screen shows `I/O ERROR`.**
 Check that the diskette is inserted label-up, the drive door is closed, and
 the drive is connected to slot 6. Try your backup copy.
@@ -603,7 +648,7 @@ each group of four mice, if the errors made during that group were under
 | Target media | One side of a 5.25-inch floppy disk, Disk II format |
 | Volume name | `/TYPER.FELIX` |
 | Bootable | Yes — starts Felix automatically |
-| Copy protection | None |
+| Copy protection | None on the disk; the program asks for a code from Appendix E at startup |
 
 The `.po` extension matters. ProDOS-order and DOS-order (`.dsk` / `.do`)
 images store the same sectors in a different arrangement. Keep the `.po`
@@ -760,6 +805,42 @@ create a physical floppy, but is convenient for testing.
 
 ---
 
+## APPENDIX E: THE APPRENTICE'S CODE LEDGER
+
+Each time *Typing with Typer Felix* starts, Felix shows a **code number**
+from 1 to 5. Find that number below, type its six-digit code and press
+RETURN. You have **two tries**; after a second wrong code, the program ends.
+
+**Keep this page with your program diskette. Please do not copy it.** Every
+apprentice should have his or her own manual.
+
+```
+ ╔══════════════════════════════════════════╗
+ ║   FELIX'S NEWS DEPOT & FISH MARKET       ║
+ ║   ~ OFFICIAL APPRENTICE'S CODE LEDGER ~  ║
+ ╠═══════════════════╦══════════════════════╣
+ ║   CODE NUMBER     ║   SIX-DIGIT CODE     ║
+ ╠═══════════════════╬══════════════════════╣
+ ║        1          ║       523090         ║
+ ║        2          ║       477405         ║
+ ║        3          ║       486678         ║
+ ║        4          ║       954363         ║
+ ║        5          ║       638266         ║
+ ╚═══════════════════╩══════════════════════╝
+```
+
+| Code Number | Six-Digit Code |
+| --- | --- |
+| **1** | 523090 |
+| **2** | 477405 |
+| **3** | 486678 |
+| **4** | 954363 |
+| **5** | 638266 |
+
+*Example: if Felix asks for code number 3, type **486678** and press RETURN.*
+
+---
+
 ## LIMITED WARRANTY AND CUSTOMER NOTES
 
 Typer Felix Software warrants the original program diskette to be free from
@@ -770,6 +851,11 @@ purchase will be replaced at no charge.
 This warranty does not cover damage caused by accident, misuse, magnetic
 fields, heat or improper handling. Except as stated above, the program is
 provided "as is."
+
+**Lost or damaged manual?** The program cannot be started without the
+Apprentice's Code Ledger. Registered owners may order a replacement manual
+by writing to Typer Felix Software customer service. Please include your
+proof of purchase.
 
 *Apple, Apple IIe, Disk II and ProDOS are trademarks of Apple Computer,
 Inc. Typer Felix Software is not affiliated with Apple Computer, Inc.*
