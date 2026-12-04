@@ -60,13 +60,6 @@ cl65 -t apple2 -C apple2-hgr.cfg -Oirs -I src \
   src/main.c src/video.c src/hardware.c src/lessons.c src/protect.c src/timing.s
 ```
 
-On a non-Nix installation, set `CC65_HOME` to the cc65 data directory if
-the default discovery does not find `target/apple2/util/loader.system`:
-
-```sh
-make disk CC65_HOME=/usr/share/cc65
-```
-
 Outputs:
 
 | File | Purpose |
