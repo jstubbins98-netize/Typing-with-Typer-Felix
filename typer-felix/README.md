@@ -60,13 +60,6 @@ cl65 -t apple2 -C apple2-hgr.cfg -Oirs -I src \
   src/main.c src/video.c src/hardware.c src/lessons.c src/protect.c src/timing.s
 ```
 
-On a non-Nix installation, set `CC65_HOME` to the cc65 data directory if
-the default discovery does not find `target/apple2/util/loader.system`:
-
-```sh
-make disk CC65_HOME=/usr/share/cc65
-```
-
 Outputs:
 
 | File | Purpose |
@@ -117,85 +110,3 @@ the "Apprentice's Code Ledger" in `MANUAL.md` (Appendix E) and asks for its
 6-digit code. A wrong code shows a Village Gazette "software pirate" extra,
 then asks for a different code number. After a second wrong code the report
 is shown and the program exits to ProDOS. The codes live XOR-masked in `src/protect.c`,
-which is placed in the `LOWCODE` segment ($0803-$1FFF) because the main code
-area above $4000 is full. Keep the ledger in `MANUAL.md` and `src/protect.c`
-in sync.
-
-## Controls
-
-Before every lesson, choose **1 Easy**, **2 Medium**, or **3 Challenge**,
-then press Return on the instructions screen to start. Escape on either
-screen returns to the menu. The chosen difficulty appears during play and
-on the lesson report.
-
-Release the level-selection key before pressing a difficulty number. The
-difficulty and instruction screens wait for key release so a held key cannot
-carry over from the previous screen.
-
-| Difficulty | Fish / initial mouse speed | Mouse words | Gazette |
-| --- | --- | --- | --- |
-| 1 Easy | 65% | 3 letters | Short lowercase phrases |
-| 2 Medium | 100% | 4 letters | Simple sentences and punctuation |
-| 3 Challenge | 140% | 5–7 letters | Longer sentences, numbers and symbols |
-
-Mouse speed still adapts upward by 15% for accurate typing. Badge requirements
-are the same at every difficulty.
-
-| Where | Keys |
-| --- | --- |
-| Menu | `1` fish, `2` mice, `3` Gazette, `S` sound, `V` 50/60 Hz, `Q` quit |
-| Instructions | `RETURN` start; `ESC` menu |
-| During lessons | `ESC` stop and view report, `TAB` pause/resume, `CTRL-S` sound |
-| Fish/mice | Case-insensitive target typing; no Return required |
-| Gazette | Exact case and punctuation; Return prints a completed line |
-| Report | `RETURN` menu |
-
-Turn **CAPS LOCK off** for the Gazette. Incorrect characters are rejected,
-not inserted, so Backspace/Delete is not necessary and is ignored. There
-is no score-file write or disk access during lessons. Badges reset on quit.
-
-## Source map and implementation
-
-- `src/main.c`: menus, lesson loops, feedback and reports.
-- `src/lessons.c`: words, sentences, accuracy/WPM and adaptive-speed arithmetic.
-- `src/video.c`: direct text/hi-res rendering, 5×7 font, sprite backing stores.
-- `src/hardware.c`: keyboard latch and sound feedback.
-- `src/timing.s`: 6502 routines for VBL synchronization, tones and keyboard latch access.
-- `tools/make-disk.mjs`: dependency-free AppleSingle-to-ProDOS disk packaging.
-- `tools/verify-build.mjs`: static executable-layout and disk-integrity checks.
-- `tools/verify-keyboard.mjs`: checks the linked keyboard instructions, including
-  the strobe reset that prevents one keypress from selecting two screens.
-
-The game logic and renderer are C. Assembly is restricted to timing-sensitive
-hardware operations. The stock `apple2-hgr.cfg` keeps hi-res page 1
-($2000–$3FFF) clear of executable code; regular code begins at $4000. The
-runtime startup is at $0803. HGR page 2 is **not** available because it holds
-code. Sprites save/restore only their byte-aligned rectangles; the scene is
-not fully redrawn every frame.
-
-80-column text writes use 80STORE and PAGE2 to select the auxiliary/main
-text banks without switching the code, stack, or zero page. Switching back
-to the menu resets 80STORE, 80COL, PAGE2 and the graphics soft switches.
-
-WPM is **approximate**, derived from correct keystrokes / five and active
-video-wait frames. Pauses, instructions and between-target feedback are
-excluded. Rendering or sound that spans a frame can cause undercounting of
-elapsed time. This is a training indicator, not a benchmark-grade timer.
-The 50/60 Hz option adjusts WPM; PAL movement naturally takes longer in
-wall-clock time because movement is frame-based.
-
-## Verification and limits
-
-The native executable is built with cc65. Static checks verify its memory
-layout, disk allocation, file metadata, first .SYSTEM entry, and byte-for-byte
-agreement of the boot blocks and kernel with the official ProDOS release.
-Actual Apple IIe hardware and emulator gameplay have **not** been verified
-in this environment.
-
-This release does not implement double hi-res, disk-persistent profiles,
-custom text entry, or a music tracker. The speaker sounds are intentionally
-short so typing remains responsive.
-
-**PLEASE NOTE:** Typing with Typer Felix is designed for the Apple® IIe and runs on both the original and the enhanced Apple® IIe. It will not work on the original Apple® II or the Apple® II Plus.
-
-## game is also available on itch.io for free at this [link](https://doctor-retro-g.itch.io/typing-with-typer-felix)
