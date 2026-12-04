@@ -4,17 +4,6 @@ this is an edutainment game in the style of ones from the early 80s designed to 
 
 note: no AI was used to code this game! it was all written in C and then compiled with cc65 and applecommader.
 
-## Start here: bootable disk
-
-Use **`typer-felix-bootable.po`**, not the earlier data-only disk.
-Insert it in **drive 1**, then choose your emulator's **cold boot / power cycle**
-command. Felix starts automatically after ProDOS loads. No second disk,
-BASIC prompt, or typing of startup commands is needed.
-
-Use an Apple IIe configuration at normal 1 MHz speed. Gazette mode needs
-an 80-column card. If you are at the `*` monitor prompt from the old disk,
-replace the disk and **cold boot**, rather than just pressing Return.
-
 ## What is included
 
 - **Home Row Fish Market:** twelve drifting, letter-labelled fish; practice
@@ -68,7 +57,7 @@ make check
 ```sh
 cl65 -t apple2 -C apple2-hgr.cfg -Oirs -I src \
   -m build/felix.map -Ln build/felix.lbl -o build/FELIX \
-  src/main.c src/video.c src/hardware.c src/lessons.c src/timing.s
+  src/main.c src/video.c src/hardware.c src/lessons.c src/protect.c src/timing.s
 ```
 
 On a non-Nix installation, set `CC65_HOME` to the cc65 data directory if
@@ -120,6 +109,17 @@ file unchanged from the official ProDOS 2.4.3 release, verifies the source
 disk's SHA-256, and places `FELIX.SYSTEM` first for automatic startup.
 It preserves ProDOS file metadata and includes the cc65-provided loader.
 See `THIRD_PARTY.md` and `vendor/README.md` for attribution and provenance.
+
+## Manual code check (copy protection)
+
+At every boot, before the menu, the game shows a random code number (1-5) from
+the "Apprentice's Code Ledger" in `MANUAL.md` (Appendix E) and asks for its
+6-digit code. A wrong code shows a Village Gazette "software pirate" extra,
+then asks for a different code number. After a second wrong code the report
+is shown and the program exits to ProDOS. The codes live XOR-masked in `src/protect.c`,
+which is placed in the `LOWCODE` segment ($0803-$1FFF) because the main code
+area above $4000 is full. Keep the ledger in `MANUAL.md` and `src/protect.c`
+in sync.
 
 ## Controls
 
@@ -195,3 +195,6 @@ in this environment.
 This release does not implement double hi-res, disk-persistent profiles,
 custom text entry, or a music tracker. The speaker sounds are intentionally
 short so typing remains responsive.
+
+
+## game is also available on itch.io for free at this [link](https://doctor-retro-g.itch.io/typing-with-typer-felix)
