@@ -196,5 +196,6 @@ This release does not implement double hi-res, disk-persistent profiles,
 custom text entry, or a music tracker. The speaker sounds are intentionally
 short so typing remains responsive.
 
+**PLEASE NOTE:** Typing with Typer Felix is designed for the Apple® IIe and runs on both the original and the enhanced Apple® IIe. It will not work on the original Apple® II or the Apple® II Plus.
 
 ## game is also available on itch.io for free at this [link](https://doctor-retro-g.itch.io/typing-with-typer-felix)
